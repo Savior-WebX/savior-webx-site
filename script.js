@@ -27,7 +27,7 @@ const cur=$('#cur');let cx=0,cy=0,tx=0,ty=0;addEventListener('mousemove',e=>{tx=
 (function l(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
 document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,summary,input,textarea,canvas')))}
 /* form → Google Sheet via Apps Script (falls back to email app if no endpoint is set) */
-const FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbxbtUKiJBEsZty_iif2L_4hXGYYEJp-EwgHYQm_Q4wem4rbMFsnW3SsJTFvrkjiKsjGPg/exec';/* paste your Apps Script Web app URL here (ends with /exec) */
+const FORM_ENDPOINT='';/* paste your Apps Script Web app URL here (ends with /exec) */
 $('#contactForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,f=new FormData(form),btn=form.querySelector('button'),msg=$('#formMsg');
 if(f.get('website'))return;
 if(!FORM_ENDPOINT){location.href=`mailto:shopify.dev.34@gmail.com?subject=${encodeURIComponent('Project Inquiry — Savior WebX')}&body=${encodeURIComponent(`Name: ${f.get('name')}\nEmail: ${f.get('email')}\n\n${f.get('message')}`)}`;return}
